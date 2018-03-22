@@ -48,7 +48,6 @@ The given tables shows the list of existing Studio Hub connectors and their feat
 | File Download | x | x | x | - | - |
 | Invalidation Check | - | - | x | x | - |
 | Notifications | - | - | x | x | - |
-| Status Column | - | - | - | - | - |
 | Size Column | x | x | x | - | - |
 
  
