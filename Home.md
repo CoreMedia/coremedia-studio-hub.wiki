@@ -40,6 +40,9 @@ The given tables shows the list of existing Studio Hub connectors and their feat
 
 | Feature | File System | S3 | Dropbox |  RSS | YouTube |
 | ------- |:-----------:|:--- |:-----:|:-------:|:------------------:|
+| Content Creation | x  | x | x | x | x | x |
+| Metadata Extraction | x  | x | x | x | x | x |
+| Drag'n'Drop | x  | x | x | x | x | x |
 | File Upload | x  | x | x | x | - | - |
 | File Download | x | x | x | - | - |
 | Invalidation Check | - | - | x | x | - |
