@@ -38,14 +38,14 @@ The Studio Hub is implemented as a Blueprint extension.
 The given tables shows the list of existing Studio Hub connectors and their feature set.
 
 
-| Feature | File System | S3 | Dropbox |  Watson Content Hub | RSS | YouTube |
-| ------- |:-----------:|:--- |:-----:|:-------:|:-------:|:------------------:|
-| File Upload | x  | x | x | x | - | - | - |
-| File Download | x | x | x | x | - | - |
-| Invalidation Check | - | - | x | x | x | - |
-| Notifications | - | - | x | x | x | - |
-| Status Column | - | - | - | x | - | - |
-| Size Column | x | x | x | x | - | - |
+| Feature | File System | S3 | Dropbox |  RSS | YouTube |
+| ------- |:-----------:|:--- |:-----:|:-------:|:------------------:|
+| File Upload | x  | x | x | x | - | - |
+| File Download | x | x | x | - | - |
+| Invalidation Check | - | - | x | x | - |
+| Notifications | - | - | x | x | - |
+| Status Column | - | - | - | - | - |
+| Size Column | x | x | x | - | - |
 
  
 ## Configuration
@@ -291,55 +291,6 @@ The videos to show can also be resolved by using the YouTube username instead of
 | ------------- | ------------- |
 | credentialsJson | the credentials JSON that is used for authentication against youtube |
 | channelId | the id of the channel that should be displayed |
-
-
-
-### IBM Watson Content Hub
-
-This connector allows you to up- and download assets from the IBM Watson Content Hub and to create CoreMedia
-content out of IBM Contents. An introduction to the system is given here:
-
-https://developer.ibm.com/customer-engagement/tutorials/get-hands-on-ibm-watson-content-hub/
-
-To setup the connection, a Bluemix API key is required. The documentation of how this API key can be
-retrieved can be read here: https://console.bluemix.net/docs/iam/userid_keys.html#userapikey
-
-
-#### Sample Connection Struct
-```xml
-<Struct>
-  <StringProperty Name="displayName"></StringProperty>
-  <StringProperty Name="connectionId">watson1</StringProperty>
-  <StringProperty Name="type">watson</StringProperty>
-  <StringProperty Name="managementUrl">https://www.digitalexperience.ibm.com/#/Authoring/Content/All-Content-And-Assets</StringProperty>
-  <StringProperty Name="apiKey">enter API key here</StringProperty>
-  <StringProperty Name="contentScope">site</StringProperty>
-  <IntProperty Name="previewThresholdMB">10</IntProperty>
-  <BooleanProperty Name="enabled">true</BooleanProperty>
-  <IntProperty Name="invalidationInterval">60</IntProperty>
-  <StringProperty Name="notificationGroups">administratoren</StringProperty>
-</Struct>
-```
-
-#### Connection Specific Properties
-
-| Property  | Description |
-| ------------- | ------------- |
-| managementUrl | the management URL that is used to open content and assets in the IBM Watson Content Hub user interface |
-| apiKey | the BlueID from IBM, used for authentication |
-
-### Content Generation for IBM Watson Content Hub
-
-The content generation out of IBM Watson Content Hub items is more complex than for other connectors.
-That's why the connector has it's own _Content Item Types Watson_ configuration which maps not only the
-file extensions to item types, but also the names of the IBM content types. Therefore, every IBM content type
-should be mapped inside the _Content Item Types Watson_ setting to ensure that the corresponding CoreMedia
-content can be generated for it.
-
-The concrete conversion from IBM content to CoreMedia content is implemented in the class _WatsonContentItemWriteInterceptor_.
-Since IBM content references other contents that - again - may reference assets, the content creation for an IBM content
-object will be executed recursively. This allows to generate a whole page with it's referenced articles and pictures with one click.
-
 
 
 
