@@ -49,10 +49,52 @@ Note that the item type of a connector must not be necessarily declared in
 the _Connector Item Types_ document, but can be returned from the implementation
 of the _ConnectorItem_ interface too (see _Connector Item Types_).
 
-**Preview Templates**
+## Preview Templates
 
 The document contains the HTML template that is used to display the preview inside the preview panel.
 It is linked to the connector type definition inside the _Connector Types_ document.
+
+The following XML shows the default "Preview Templates" document that should be located under _/Options/Settings/Options/Connectors_.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<CMSettings folder="/Settings/Options/Settings/Connectors" name="Preview Templates"
+            xmlns:cmexport="http://www.coremedia.com/2012/cmexport">
+  <locale></locale>
+  <master>
+  </master>
+  <settings>
+    <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <StringProperty Name="audio">&lt;audio controls&gt;&lt;source src=&quot;{0}&quot;&gt;Your browser does not support the audio tag.&lt;/audio&gt;</StringProperty>
+      <StringProperty Name="video">&lt;video style="max-width:100%;" src=&quot;{0}&quot; controls&gt;&lt;/video&gt;</StringProperty>
+      <StringProperty Name="picture">&lt;img style="max-width:100%;" src=&quot;{0}&quot; /&gt;</StringProperty>
+      <StringProperty Name="text">&lt;textarea style=&quot;width:100%;overflow-x: scroll;resize: none;white-space: pre;overflow-wrap: normal;&quot; readonly rows=&quot;16&quot; wrap=&quot;soft&quot;&gt;{0}&lt;/textarea&gt;</StringProperty>
+      <StringProperty Name="pdf">&lt;embed style=&quot;width:100%;min-height:300px;&quot; src=&quot;quot;{0}&quot; alt=&quot;quot;pdf&quot;quot; pluginspage=&quot;quot;http://www.adobe.com/products/acrobat/readstep2.html&quot;quot;&gt;</StringProperty>
+      <StringProperty Name="youtube">&lt;iframe src=&quot;//www.youtube.com/embed/{0}&quot; class=&quot;cm-video cm-video--youtube&quot; frameborder=&quot;0&quot;
+        style=&quot;width:100%;min-height:260px;&quot; webkitAllowFullScreen=&quot;&quot; allowFullScreen=&quot;&quot;&gt;&lt;/iframe&gt;</StringProperty>
+    </Struct>
+  </settings>
+  <identifier></identifier>
+</CMSettings>
+```
+
+This settings document determines the HTML that is used when the preview for a connector item is shown.
+When an item is selected, the type of the icon is determined through it's name (see _Connector Item Types_)
+or by the hard coded type value inside the implementation of the corresponding _ConnectorItem_ class.
+
+An item's preview may be converted using a _PreviewConverter_. They can be used to convert binary data
+into a human readable format, e.g. converting Word documents to HTML.
+
+Additional metadata that has been extracted during this conversion process can be applied to the _PreviewConversionResult_ too.
+If no custom preview is specified, a lookup is made in the template settings and the placeholder will be replaced
+with the streaming URL of the item.
+
+### Custom Preview Templates
+
+It's obvious that for some cases the preview configuration with fix template definitions is not sufficient.
+E.g. for the RSS connector, the preview can contain several images and additional text.
+In that case, the default implementation of the _getPreviewHtml()_ of the _ConnectorItem_ interface
+should be overwritten and return custom HTML.
 
 ## Connections
 
