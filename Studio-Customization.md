@@ -9,7 +9,7 @@ must be configured inside a Studio properties files. The list of available conne
 inside the _ConnectorTypes.properties_ file which contains:
 
 ```
-connector_types = filesystem,s3,youtube,rss,dropbox,watson
+connector_types = filesystem,s3,youtube,rss,dropbox
 ```
 
 The entry can be overwritten with additional connector types in a CSV format.
