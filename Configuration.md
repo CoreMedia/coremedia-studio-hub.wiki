@@ -25,7 +25,7 @@ The following properties are available for all connector types:
 | notificationGroups | no | A list of comma separated values identifying the user groups to send notifications too. |
 | notificationUsers | no | A list of comma separated values identifying the user names to send notifications too. |
 
-**Connector Item Types**
+## Connector Item Types
 
 This document maps file endings or external system item types to a connector item type.
 It is linked to the connector type definition inside the _Connector Types_ document.
@@ -38,7 +38,7 @@ will return a value of this configuration. Therefore, an empty 'default' value s
 provided in this configuration in case a file type has not been mapped yet. Alternatively, a _ConnectorItem_
 implementation can return it's own type.
 
-**Content Mapping**
+## Content Mapping
 
 The _Content Mapping_ document maps the defined connector item types to a CoreMedia content type.
 It is linked to the connector type definition inside the _Connector Types_ document.
@@ -54,7 +54,7 @@ of the _ConnectorItem_ interface too (see _Connector Item Types_).
 The document contains the HTML template that is used to display the preview inside the preview panel.
 It is linked to the connector type definition inside the _Connector Types_ document.
 
-**Connections**
+## Connections
 
 The document defines the instances of the connector types.
 Each entry contains the actual connection credentials (if required) and
