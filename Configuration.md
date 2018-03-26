@@ -3,7 +3,7 @@ put in a global, site-specific or user's home folder.
 The CoreMedia Blueprint comes with the following predefined settings documents:
 
 
-**Connector Types**
+##Connector Types
 
 The document declares the list of available connector types. It defines the basic configuration that
 all instances of these types are initialized with. New types can only be declared in this global settings file,
