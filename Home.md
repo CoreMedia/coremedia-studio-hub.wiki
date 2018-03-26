@@ -8,8 +8,8 @@ It allows you to integrate just about any external system or platform into your 
 The Studio Hub is implemented as a Blueprint extension.
 
 
-## Terms and Description
-[terms]
+[#terms](## Terms and Description)
+
 
 
 | Term | Description |
