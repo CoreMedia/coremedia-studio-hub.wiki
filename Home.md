@@ -7,10 +7,8 @@ and asset management systems into the Studio library and to preview items of the
 It allows you to integrate just about any external system or platform into your CoreMedia system.
 The Studio Hub is implemented as a Blueprint extension.
 
-[ToC]
 
-## Terms and Description
-
+[#terms](## Terms and Description)
 
 
 | Term | Description |
