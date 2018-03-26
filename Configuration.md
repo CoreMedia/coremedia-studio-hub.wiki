@@ -240,3 +240,19 @@ The videos to show can also be resolved by using the YouTube username instead of
 | credentialsJson | the credentials JSON that is used for authentication against youtube |
 | channelId | the id of the channel that should be displayed |
 
+
+
+## Supported Preview Types
+
+The embedded preview of the Studio Hub comes with some pre-defined preview converters.
+These converters are used the generate HTML out of binary files or formats/converts text files.
+
+The following preview conversion are supported:
+ * Office documents (Word, Excel, Powerpoint, including other open document standards)
+ * Markup files
+
+
+## Supported File Types
+
+The File System, S3 and Dropbox connector are file based connectors. The list of provided file types can be customized
+by adepting the _Connector Item Types_ document. By default, all three connectors share the same settings document for this.
