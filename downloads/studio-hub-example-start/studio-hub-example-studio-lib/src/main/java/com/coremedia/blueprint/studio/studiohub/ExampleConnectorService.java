@@ -1,0 +1,75 @@
+package com.coremedia.blueprint.studio.studiohub;
+
+import com.coremedia.blueprint.connectors.api.ConnectorCategory;
+import com.coremedia.blueprint.connectors.api.ConnectorContext;
+import com.coremedia.blueprint.connectors.api.ConnectorEntity;
+import com.coremedia.blueprint.connectors.api.ConnectorException;
+import com.coremedia.blueprint.connectors.api.ConnectorId;
+import com.coremedia.blueprint.connectors.api.ConnectorItem;
+import com.coremedia.blueprint.connectors.api.ConnectorService;
+import com.coremedia.blueprint.connectors.api.invalidation.InvalidationResult;
+import com.coremedia.blueprint.connectors.api.search.ConnectorSearchResult;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.io.InputStream;
+import java.util.Map;
+
+/**
+ *
+ */
+public class ExampleConnectorService implements ConnectorService {
+  private static final Logger LOG = LoggerFactory.getLogger(ExampleConnectorService.class);
+
+  @Override
+  public boolean init(@Nonnull ConnectorContext context) throws ConnectorException {
+    return false;
+  }
+
+  @Override
+  public void shutdown() throws ConnectorException {
+
+  }
+
+  @Nullable
+  @Override
+  public ConnectorItem getItem(@Nonnull ConnectorId id) throws ConnectorException {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorException {
+    return null;
+  }
+
+  @Nonnull
+  @Override
+  public ConnectorCategory getRootCategory() throws ConnectorException {
+    return null;
+  }
+
+  @Override
+  public InvalidationResult invalidate() {
+    return null;
+  }
+
+  @Nonnull
+  @Override
+  public ConnectorSearchResult<ConnectorEntity> search(ConnectorCategory category, String query, String searchType, Map<String, String> params) {
+    return null;
+  }
+
+  @Override
+  public Boolean refresh(@Nonnull ConnectorCategory category) {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public ConnectorItem upload(ConnectorCategory category, String itemName, InputStream inputStream) {
+    return null;
+  }
+}
