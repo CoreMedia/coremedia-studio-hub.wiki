@@ -556,5 +556,86 @@ putting some values into the map that is returned by the _getMetadata_ method.
   }
 ```
 
-[[images/item2.png|Image Connector Item with Preview and Metadata]]
+### Checkpoint
+
+The item selection should look like this:
+
+[[images/item3.png|Image Connector Item with Preview and Metadata]]
+
+
+## Step 7: Custom Connector Item Types
+
+While the existing type support is useful for simple file assets, there are
+often items that have a custom type and require a custom preview.
+Let's assume the second item is some kind of text from an external system.
+First of all, rename the item to a more meaningful name in the _ExampleConnectorService_:
+
+```java
+ConnectorId item2d = ConnectorId.createItemId(context.getConnectionId(), "article:someExternalArticle");
+exampleItem2 = new ExampleConnectorItem(item2d, context, "External Article", subCategory1);
+```
+
+Since we don't want to use the regular type mapping, the _ExampleConnectorItem_ class
+has to implement the method _getItemType to return a custom type:
+
+```java
+  @Nonnull
+  @Override
+  public String getItemType() {
+    if(id.getExternalId().startsWith("article:")) {
+      return "article";
+    }
+    return ConnectorItem.super.getItemType();
+  }
+```
+
+We are using the external id of the _ConnectorId_ to identify the type of the item.
+If we don't have a custom type, we use the default type mapping by invoking the default implementation.
+
+The preview won't return anything since the default mapping is still active when the preview is generated
+and no custom mapping is provided for the item type _article_. We solve this problem
+by override the _getPreviewHTML_ method:
+
+```java
+  @Nullable
+  @Override
+  public String getPreviewHtml() {
+    if(id.getExternalId().startsWith("article:")) {
+      return "article";
+    }
+    return ConnectorItem.super.getPreviewHtml();
+  }
+```
+
+The preview is rendered with the generated HTML now. Also, the type and icon in the list view has changed.
+That is because we set the item type to _article_ which is already mapped in the resource bundles of the Studio Hub plugin.
+For more details about the item name and icon mapping read the chapter "Studio Customization".
+
+### Checkpoint
+
+The custom preview is rendered. The metadata information is hard coded for every item selection.
+
+[[images/item4.png|Custom Connector Item with Preview and Metadata]]
+
+
+
+## Step 8 - Content Creation
+
+The Studio Hub comes with a default content creator and a default content mapping.
+When we setup the connector type definition in the _Connector Types_ settings document, we also linked
+the _Content Mapping_ document to it. In there, the connector types are mapping
+to the CoreMedia content types available with the Blueprint.
+For our picture connector item, we can simply press the "New Content" button of
+the toolbar and create a new picture document that contains the image
+that is streamed by the _stream_ method of the connector item.
+
+
+### Checkpoint
+
+The _CMPicture_ document is generated from the connector item "test.png":
+
+[[images/content1.png|Default Content Creation]]
+
+
+
 
