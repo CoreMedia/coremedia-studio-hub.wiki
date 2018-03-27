@@ -94,7 +94,7 @@ public ConnectorCategory getRootCategory() throws ConnectorException {
 Since the root category is called from several other methods, we cache it as object variable.
 Also, we assume that the _StringProperty_ _displayName_ was configured in the connection settings for the connector.
 All required parameters for a category are passed as constructor parameters, therefore we have
-to adept the _ExampleConnectorCategory_ to return the given values:
+to adapt the _ExampleConnectorCategory_ to return the given values:
 
 ```java
 public class ExampleConnectorCategory implements ConnectorCategory {
@@ -248,7 +248,7 @@ public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorEx
 Connector items are leafs of a connector categories. They represent the actual external content or asset that should be displayed
 in the Studio. The _ConnectorItem_ interface looks similar to that of the _ConnectorCategory_.
 Let's add two connector items to the first subcategory 'A'. For the simplicity of this example, these items are stored
-as object variables again. Since we create all connector objects in the _getRootCategory_ method, we once again adept the
+as object variables again. Since we create all connector objects in the _getRootCategory_ method, we once again adapt the
 implementation:
 
 ```java
@@ -412,7 +412,7 @@ the Studio part in the next step. For that, rebuild the _studio-webapp_ with all
 ## Step 3 - Implementing the Studio Part (Frontend)
 
 The previous checkpoint ensures that the Studio development roundtrip is working.
-To visualize the new tree, we have to adept the Studio plugin a little bit.
+To visualize the new tree, we have to adapt the Studio plugin a little bit.
 Let's start with the _StudioHubExampleStudioPlugin.mxml_.
 To add a new connector type we have to use the _AddConnectorPlugin_ inside the _configuration_ section:
 

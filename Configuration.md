@@ -297,4 +297,4 @@ The following preview conversion are supported:
 ## Supported File Types
 
 The File System, S3 and Dropbox connector are file based connectors. The list of provided file types can be customized
-by adepting the _Connector Item Types_ document. By default, all three connectors share the same settings document for this.
+by adapting the _Connector Item Types_ document. By default, all three connectors share the same settings document for this.
