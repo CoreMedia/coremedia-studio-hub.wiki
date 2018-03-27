@@ -1,3 +1,5 @@
+# How to create a new Connector
+
 In this tutorial, we will implement a connector for the Studio Hub.
 The example connector will be implemented as a separate extension.
 
