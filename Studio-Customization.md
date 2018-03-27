@@ -2,19 +2,6 @@ Developing new connectors requires client-side Studio customization too. These c
 the connector property files of the Connector Studio plugin. Examples for overriding property files
 can be found in documentation or the file 'BlueprintFormsStudioPlugin.mxml' inside the CoreMedia Blueprint.
 
-### Adding New Connector Types
-
-For technical reasons, the list of available connectors can not be resolved through a REST call, but
-must be configured inside a Studio properties files. The list of available connectors is located
-inside the _ConnectorTypes.properties_ file which contains:
-
-```
-connector_types = filesystem,s3,youtube,rss,dropbox
-```
-
-The entry can be overwritten with additional connector types in a CSV format.
-
-
 ### Customizing Labels and Icons
 
 The property file _ConnectorsStudioPlugin.properties_ contains the label and icon values

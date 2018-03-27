@@ -77,7 +77,7 @@ So let's start implementing the _getRootCategory_ method:
 @Override
 public ConnectorCategory getRootCategory() throws ConnectorException {
     if(rootCategory == null) {
-      String name = this.context.getProperty("diplayName");
+      String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = Collections.emptyList();
       List<ConnectorItem> childItems = Collections.emptyList();
       ConnectorId id = ConnectorId.createRootId(context.getConnectionId());
@@ -193,12 +193,12 @@ For a concrete service implementation, we would have some kind of client API her
 that would give us the child categories of the root category. In our example however,
 we simple create two subcategories for the root category manually and store them as object variables:
 
-```
+```java
 @Nonnull
 @Override
 public ConnectorCategory getRootCategory() throws ConnectorException {
     if(rootCategory == null) {
-      String name = this.context.getProperty("diplayName");
+      String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = new ArrayList<>();
       List<ConnectorItem> childItems = Collections.emptyList();
       ConnectorId id = ConnectorId.createRootId(context.getConnectionId());
@@ -238,3 +238,323 @@ public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorEx
     return null;
 }
 ```
+
+#### Creating the Child Items
+
+Connector items are leafs of a connector categories. They represent the actual external content or asset that should be displayed
+in the Studio. The _ConnectorItem_ interface looks similar to that of the _ConnectorCategory_.
+Let's add two connector items to the first subcategory 'A'. For the simplicity of this example, these items are stored
+as object variables again. Since we create all connector objects in the _getRootCategory_ method, we once again adept the
+implementation:
+
+```java
+  @Nonnull
+  @Override
+  public ConnectorCategory getRootCategory() throws ConnectorException {
+    if(rootCategory == null) {
+      String name = this.context.getProperty("displayName");
+      List<ConnectorCategory> childCategories = new ArrayList<>();
+      List<ConnectorItem> childItems = Collections.emptyList();
+      ConnectorId id = ConnectorId.createRootId(context.getConnectionId());
+      rootCategory = new ExampleConnectorCategory(id, context, name, null, childCategories, childItems);
+
+      //create fix child categories with fix children
+      ConnectorId item1d = ConnectorId.createItemId(context.getConnectionId(), "item1");
+      exampleItem1 = new ExampleConnectorItem(item1d, context, "Item 1", subCategory1);
+      ConnectorId item2d = ConnectorId.createItemId(context.getConnectionId(), "item2");
+      exampleItem2 = new ExampleConnectorItem(item2d, context, "Item 2", subCategory1);
+
+      ConnectorId category1Id = ConnectorId.createCategoryId(context.getConnectionId(), "A");
+      subCategory1 = new ExampleConnectorCategory(category1Id, context, "Sub A", rootCategory, Collections.emptyList(), Arrays.asList(exampleItem1, exampleItem2));
+      childCategories.add(subCategory1);
+
+      ConnectorId category2Id = ConnectorId.createCategoryId(context.getConnectionId(), "B");
+      subCategory2 = new ExampleConnectorCategory(category2Id, context, "Sub B", rootCategory, Collections.emptyList(), Collections.emptyList());
+
+      childCategories.add(subCategory2);
+    }
+    return rootCategory;
+  }
+```
+
+The service method _getItem_ can then be implemented with a simple connector id comparison:
+
+```java
+  @Nullable
+  @Override
+  public ConnectorItem getItem(@Nonnull ConnectorId id) throws ConnectorException {
+    if(id.equals(exampleItem1.getConnectorId())) {
+      return exampleItem1;
+    }
+
+    if(id.equals(exampleItem2.getConnectorId())) {
+      return exampleItem2;
+    }
+    return null;
+  }
+```
+
+Finally we create and constructor for the _ExampleConnectorItem_ and assign the parameters to the
+corresponding getter methods:
+
+```java
+public class ExampleConnectorItem implements ConnectorItem {
+
+  private ConnectorId id;
+  private ConnectorContext context;
+  private String name;
+  private ConnectorCategory category;
+
+  public ExampleConnectorItem(ConnectorId id, ConnectorContext context, String name, ConnectorCategory category) {
+    this.id = id;
+    this.context = context;
+    this.name = name;
+    this.category = category;
+  }
+
+  @Override
+  public long getSize() {
+    return 0;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public InputStream stream() {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public ConnectorMetaData getMetaData() {
+    return null;
+  }
+
+  @Override
+  public boolean isDownloadable() {
+    return false;
+  }
+
+  @Override
+  public ConnectorId getConnectorId() {
+    return id;
+  }
+
+  @Nonnull
+  @Override
+  public String getName() {
+    return name;
+  }
+
+  @Nonnull
+  @Override
+  public ConnectorContext getContext() {
+    return context;
+  }
+
+  @Nullable
+  @Override
+  public ConnectorCategory getParent() {
+    return category;
+  }
+
+  @Nonnull
+  @Override
+  public String getDisplayName() {
+    return getName();
+  }
+
+  @Nullable
+  @Override
+  public Date getLastModified() {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public String getManagementUrl() {
+    return null;
+  }
+
+  @Override
+  public Boolean isDeleteable() {
+    return false;
+  }
+
+  @Override
+  public Boolean delete() {
+    return false;
+  }
+}
+```
+
+We have finished the minimal amount of Java required to implement a new connector and can continue with
+the Studio part in the next step. For that, rebuild the _studio-webapp_ with all dependencies and start the Studio webapp.
+
+### Checkpoint
+
+- The Studio webapp is up and running.
+- The Studio webapp is accessible under the URL http://localhost:41080/blueprint/studio/studio-app/target/app/
+
+
+
+
+
+## Step 3 - Implementing the Studio Part (Frontend)
+
+The previous checkpoint ensures that the Studio development roundtrip is working.
+To visualize the new tree, we have to adept the Studio plugin a little bit.
+Let's start with the _StudioHubExampleStudioPlugin.mxml_.
+To add a new connector type we have to use the _AddConnectorPlugin_ inside the _configuration_ section:
+
+```xml
+  <editor:configuration>
+    <connector:AddConnectorPlugin connectorType="example" />
+  </editor:configuration
+```
+
+Note that the _connectorType_ must match the type specified in the _component-studio-hub-example.xml_ file.
+The prototype of a new connection was specified there as follows:
+
+```xml
+  <bean id="connector:example" class="com.coremedia.blueprint.connectors.api.ConnectorConnection" scope="prototype">
+    <property name="connectorService" ref="connectorExampleService"/>
+    <property name="connectorContentService" ref="connectorContentService" />
+  </bean>
+```
+
+The suffix _example_ defines the type of a connector. So after you rebuild and reload the Studio,
+the new connector tree type is known to the Studio library, but we still don't see it since
+we haven't configured it yet.
+
+
+### Checkpoint
+
+- The changes to the _StudioHubExampleStudioPlugin.mxml_ have been applied and loaded when the Studio has been reloaded.
+
+
+
+
+## Step 4 - Connection Type Configuration
+
+Adding the connector type to the list of known types in the Studio is not enough to configure a new connector type.
+Additional content has to be configured to setup the connector properly. First of all, we have to specify the type
+details in the setting document _Connector Types_. You can find details about the linked configuration in the
+section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
+
+```xml
+<Struct>
+  <StringProperty Name="name">Example Connectors</StringProperty>
+  <StringProperty Name="connectorType">example</StringProperty>
+  <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
+                xlink:href="coremedia:///cap/resources/Connector%20Item%20Types.xml"
+                cmexport:path="/Settings/Options/Settings/Connectors/Connector%20Item%20Types"/>
+  <LinkProperty Name="previewTemplates" LinkType="coremedia:///cap/contenttype/CMSettings"
+                xlink:href="coremedia:///cap/resources/Preview%20Templates.xml"
+                cmexport:path="/Settings/Options/Settings/Connectors/Preview%20Templates"/>
+  <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
+                xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
+                cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
+</Struct>
+```
+
+### Checkpoint
+
+- The given struct has been added to the document _Connector Types_ that is located in the global settings folder.
+
+
+
+
+## Step 5 - Connection Instance Configuration
+
+The type is now known to the Studio in backend and frontend. Finally we have to create
+and instance of the connector type in the _Connections_ settings document.
+You can use the exising settings document and add your entry there or create a new one
+and put it into a site specific folder or you home folder.
+
+
+```xml
+ <Struct>
+  <StringProperty Name="displayName">Example Connector</StringProperty>
+  <StringProperty Name="connectionId">example1</StringProperty>
+  <StringProperty Name="type">example</StringProperty>
+  <StringProperty Name="contentScope">site</StringProperty>
+  <BooleanProperty Name="enabled">true</BooleanProperty>
+ </Struct>
+```
+
+Save the new settings struct and reload the Studio.
+
+### Checkpoint
+
+- The new tree should be visible in the Studio library now.
+
+[[images/tree1.png|Example Connector]]
+
+## Step 6 - Connector Item Types
+
+As you can see in the screenshot above, the items have the type _Download_.
+Let's 'convert' our example items to images.
+Since we have the linked the default _Connector Item Types_ and _Preview Templates_
+we can use the name to let the Studio hub determine the type of an item.
+For example, initialize the first connector item in the service class with the name "test.png" to pretend that
+is an image:
+
+```java
+ConnectorId item1d = ConnectorId.createItemId(context.getConnectionId(), "item1");
+exampleItem1 = new ExampleConnectorItem(item1d, context, "test.png", subCategory1);
+```
+
+Once you rebuild and reload the Studio, the item will be recognized as an image.
+
+[[images/item1.png|Image Connector Item]]
+
+You see that the type is changed. Because the file ending '.png' is mapped as type _image_
+in the _Connector Item Types_, the preview template will try to render an image.
+The URL is still broken. We fix that by implementing the _stream_ method inside
+the _ExampleConnectorItem_ class. The given example simply uses an image from the web to return something.
+In a concrete implementation, the stream would access the corresponding external resource:
+
+```java
+  @Nullable
+  @Override
+  public InputStream stream() {
+    try {
+      URL url = new URL("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/FuBK_testcard_vectorized.svg/2000px-FuBK_testcard_vectorized.svg.png");
+      return url.openStream();
+    } catch (MalformedURLException e) {
+      e.printStackTrace();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+    return null;
+  }
+```
+
+[[images/item2.png|Image Connector Item with Preview]]
+
+The preview panel shows the image now. Other types are working accordingly.
+For example you can change the name of the item to "test.txt" and the preview
+will try to render the content of a file that is read via the _stream_ method.
+
+Finally, let's add some metadata to the item. This is simply achieved by
+putting some values into the map that is returned by the _getMetadata_ method.
+
+```java
+  @Nullable
+  @Override
+  public ConnectorMetaData getMetaData() {
+    Map<String, Object> data = new HashMap<>();
+    data.put("author", "it' me!");
+    data.put("source", "Wikipedia");
+    return () -> data;
+  }
+```
+
+[[images/item2.png|Image Connector Item with Preview and Metadata]]
+
