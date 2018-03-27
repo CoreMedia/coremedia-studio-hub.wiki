@@ -498,7 +498,8 @@ Save the new settings struct and reload the Studio.
 
 ## Step 6 - Connector Item Types
 
-As you can see in the screenshot above, the items have the type _Download_.
+As you can see in the screenshot above, the items have the type _Download_ which is the default content type when
+no specific connector item type is detected.
 Let's 'convert' our example items to images.
 Since we have the linked the default _Connector Item Types_ and _Preview Templates_
 we can use the name to let the Studio hub determine the type of an item.
@@ -637,5 +638,62 @@ The _CMPicture_ document is generated from the connector item "test.png":
 [[images/content1.png|Default Content Creation]]
 
 
+## Step 9 - Custom Content Creation
 
+In our custom connector item example we have used the item type _article_
+to show how custom type can be specified. When a specific content type should be created you
+have to ensure that there is a corresponding mapping for the item type inside the
+_Content Mapping_ settings document. Otherwise the default content will be generated
+which is type _CMDownload_.
+
+The creation of new content from our example article will result into the creation of
+a new _CMArticle_ document, since there is already an existing entry for it in the _Content Mappings_ settings.
+
+However, when the new article is generated, only the title will be set by the default content creator.
+To customize the content creation, we have to implement a separate interceptor that is invoked when
+content is created from Studio Hub items.
+
+So, let's create the interceptor class first:
+
+```java
+public class ExampleItemWriteInterceptor extends ConnectorItemWriteInterceptor {
+
+  @Override
+  public void intercept(ContentWriteRequest request) {
+    Map<String, Object> properties = request.getProperties();
+    if (properties.containsKey(CONNECTOR_ITEM)) {
+      ConnectorItem item = (ConnectorItem) properties.get(CONNECTOR_ITEM);
+
+      //the intercepts is only applicable when the content was created for an Example Connector item
+      if (item instanceof ExampleConnectorItem) {
+        ExampleConnectorItem exampleItem = (ExampleConnectorItem) item;
+        properties.put("segment", exampleItem.getName().toLowerCase().replaceAll(" ", "-"));
+      }
+    }
+  }
+}
+
+```
+
+The interceptor sets the content property _segment_ by formatting the connector item name.
+Once the class is declared, we have to add the corresponding Spring configuration inside
+the _component-studio-hub-example.xml_ for it:
+
+```xml
+  <!-- Content Creation-->
+  <bean id="exampleContentItemWriteInterceptor" class="com.coremedia.blueprint.studio.studiohub.ExampleItemWriteInterceptor" parent="connectorItemWriteInterceptor">
+    <property name="type" value="CMArticle" />
+    <property name="priority" value="0" />
+  </bean>
+```
+
+The Studio Hub content interceptors are working the same way as existing content interceptors.
+That means that maybe other interceptors are executed for the newly created content too.
+In that case, the priority attribute allows to customize the order of execution.
+
+### Checkpoint
+
+You custom content interceptor should have created the URL segment:
+
+[[images/content2.png|Custom Content Creation]]
 
