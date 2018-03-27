@@ -1,7 +1,8 @@
 # How to create a new Connector
 
 In this tutorial, we will implement a connector for the Studio Hub.
-The example connector will be implemented as a separate extension.
+The example connector will be implemented as a separate extension and does not connect to a specific system.
+Instead, we simulate the Studio Hub categories and items programmatically.
 
 The full example of this tutorial can be downloaded [here](downloads/studio-hub-example.zip "Studio Hub Example").
 
@@ -26,6 +27,8 @@ be downloaded [here](downloads/studio-hub-example-start.zip "Studio Hub Example 
 
 ### Checkpoint
 
+At this point, the following things should have happened:
+
  * The file _modules/extension-config/studio-extension-dependencies/pom.xml_ file contains the artifact _studio-hub-example_.
  * The file _modules/extension-config/studio-lib-extension-dependencies/pom.xml_ file contains the artifact _studio-hub-example_.
  * The rebuild Studio webapp is started with the additional plugin _Studio Hub Example_ (there won't be anything to see in the Studio library yet!).
@@ -36,18 +39,18 @@ be downloaded [here](downloads/studio-hub-example-start.zip "Studio Hub Example 
 # Step 2 - Implementing the Studio Module (Backend)
 
 The empty example module already contains the classes that are required when implementing a new connector.
-In this step, we ill implement the minimal set of methods so that we get a visual feedback of the connector in the Studio.
+In this step, we implement the minimal set of methods so that we get visual feedback of the connector in the Studio.
 This section shows you how to implement the Studio Hub classes to integrate you own external system.
 
 ### ConnectorService Implementation
 
-The _ConnectorService_ implementations provides all functionality of the connector, starting from
-providing the categories and items to up- and downloading of assets.
+The _ConnectorService_ implementation provides all functionality of the connector, starting from
+providing the categories and items, to up- and downloading of assets.
 
 #### Init and Shutdown
 
 The _init_ method is invoked when a new connection is created. It is usually used
-to use the given context to create a connection to an external system.
+to create a connection to an external system.
 If the method returns _false_ or throws an exception, the connection is not active
 and won't be shown in the Studio library tree.
 The _ConnectorContext_ object that is passed here must be stored as object variable to the service.
@@ -62,17 +65,17 @@ public boolean init(@Nonnull ConnectorContext context) throws ConnectorException
 }
 ```
 
-The _shutdown_ method is invoked when a connection is invalided. This occurs
-when the settings of a connection are changed. In that case the shutdown method
+The _shutdown_ method is invoked when a connection is invalidated. This occurs
+when the settings of a connection are changed. In that case, the shutdown method
 may be implemented to ensure a clean shutdown of existing connections.
 Since we have no connection, we can also remove the method from the class
-since an empty default implementation already exist in the interface.
+since an empty default implementation already exists in the interface.
 
 #### Creating the Root Category
 
 Categories are provided by implementing the method _getRootCategory_ and _getCategory_.
-As a general rule every model that is created here should be provided with the immediate parent
-and child objects. So a category should always know it's parent, child categories and items.
+As a general rule, every model that is created here should be provided with the immediate parent
+and child objects. So, a category should always know it's parent, child categories and items.
 
 So let's start implementing the _getRootCategory_ method:
 
@@ -91,7 +94,7 @@ public ConnectorCategory getRootCategory() throws ConnectorException {
 }
 ```
 
-Since the root category is called from several other methods, we cache it as object variable.
+Since the root category is called from several other methods, we cache it as an object variable.
 Also, we assume that the _StringProperty_ _displayName_ was configured in the connection settings for the connector.
 All required parameters for a category are passed as constructor parameters, therefore we have
 to adapt the _ExampleConnectorCategory_ to return the given values:
@@ -195,7 +198,7 @@ We now have a valid root category, but without any items or sub-categories.
 The initial example shown above only returns an empty list for child categories.
 For a concrete service implementation, we would have some kind of client API here
 that would give us the child categories of the root category. In our example however,
-we simple create two subcategories for the root category manually and store them as object variables:
+we simply create two subcategories for the root category manually and store them as object variables:
 
 ```java
 @Nonnull
@@ -208,7 +211,7 @@ public ConnectorCategory getRootCategory() throws ConnectorException {
       ConnectorId id = ConnectorId.createRootId(context.getConnectionId());
       rootCategory = new ExampleConnectorCategory(id, context, name, null, childCategories, childItems);
 
-      //create fix child categories
+      //create fixed child categories
       ConnectorId category1Id = ConnectorId.createCategoryId(context.getConnectionId(), "A");
       subCategory1 = new ExampleConnectorCategory(category1Id, context, "Sub A", rootCategory, Collections.emptyList(), Collections.emptyList());
       childCategories.add(subCategory1);
@@ -245,7 +248,7 @@ public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorEx
 
 #### Creating the Child Items
 
-Connector items are leafs of a connector categories. They represent the actual external content or asset that should be displayed
+Connector items are leaves of connector categories. They represent the actual external content or asset that should be displayed
 in the Studio. The _ConnectorItem_ interface looks similar to that of the _ConnectorCategory_.
 Let's add two connector items to the first subcategory 'A'. For the simplicity of this example, these items are stored
 as object variables again. Since we create all connector objects in the _getRootCategory_ method, we once again adapt the
@@ -262,7 +265,7 @@ implementation:
       ConnectorId id = ConnectorId.createRootId(context.getConnectionId());
       rootCategory = new ExampleConnectorCategory(id, context, name, null, childCategories, childItems);
 
-      //create fix child categories with fix children
+      //create fixed child categories with fix children
       ConnectorId item1d = ConnectorId.createItemId(context.getConnectionId(), "item1");
       exampleItem1 = new ExampleConnectorItem(item1d, context, "Item 1", subCategory1);
       ConnectorId item2d = ConnectorId.createItemId(context.getConnectionId(), "item2");
@@ -281,7 +284,7 @@ implementation:
   }
 ```
 
-The service method _getItem_ can then be implemented with a simple connector id comparison:
+The service method _getItem_ can then be implemented with a simple connector ID comparison:
 
 ```java
   @Nullable
@@ -298,7 +301,7 @@ The service method _getItem_ can then be implemented with a simple connector id 
   }
 ```
 
-Finally we create and constructor for the _ExampleConnectorItem_ and assign the parameters to the
+Finally, we create a constructor for the _ExampleConnectorItem_ and assign the parameters to the
 corresponding getter methods:
 
 ```java
@@ -439,15 +442,14 @@ we haven't configured it yet.
 
 ### Checkpoint
 
-- The changes to the _StudioHubExampleStudioPlugin.mxml_ have been applied and loaded when the Studio has been reloaded.
-
-
+The changes to the _StudioHubExampleStudioPlugin.mxml_ have been applied.
+You can validate this by open the browser debugger and open the JavaScript source file _StudioHubExampleStudioPlugin.js_.
 
 
 ## Step 4 - Connection Type Configuration
 
 Adding the connector type to the list of known types in the Studio is not enough to configure a new connector type.
-Additional content has to be configured to setup the connector properly. First of all, we have to specify the type
+Additional content has to be configured to set up the connector properly. First of all, we have to specify the type
 details in the setting document _Connector Types_. You can find details about the linked configuration in the
 section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
 
@@ -476,10 +478,10 @@ section "Configuration". The example given here is the default used for file bas
 
 ## Step 5 - Connection Instance Configuration
 
-The type is now known to the Studio in backend and frontend. Finally we have to create
-and instance of the connector type in the _Connections_ settings document.
-You can use the exising settings document and add your entry there or create a new one
-and put it into a site specific folder or you home folder.
+The type of a connector is now known to the Studio in backend and frontend. Finally we have to create
+an instance of the new connector type in the _Connections_ settings document.
+You can use the existing settings document and add your entry there or create a new one
+and put it into a site specific folder or your home folder.
 
 
 ```xml
@@ -506,7 +508,7 @@ As you can see in the screenshot above, the items have the type _Download_ which
 no specific connector item type is detected.
 Let's 'convert' our example items to images.
 Since we have the linked the default _Connector Item Types_ and _Preview Templates_
-we can use the name to let the Studio hub determine the type of an item.
+we can use the name to let the Studio Hub determine the type of an item.
 For example, initialize the first connector item in the service class with the name "test.png" to pretend that
 is an image:
 
@@ -543,7 +545,7 @@ In a concrete implementation, the stream would access the corresponding external
 
 [[images/item2.png|Image Connector Item with Preview]]
 
-The preview panel shows the image now. Other types are working accordingly.
+The preview panel shows the image now. The preview of other item types is generated in a similar way.
 For example you can change the name of the item to "test.txt" and the preview
 will try to render the content of a file that is read via the _stream_ method.
 
@@ -599,7 +601,7 @@ If we don't have a custom type, we use the default type mapping by invoking the 
 
 The preview won't return anything since the default mapping is still active when the preview is generated
 and no custom mapping is provided for the item type _article_. We solve this problem
-by override the _getPreviewHTML_ method:
+by overriding the _getPreviewHTML_ method:
 
 ```java
   @Nullable
@@ -614,11 +616,11 @@ by override the _getPreviewHTML_ method:
 
 The preview is rendered with the generated HTML now. Also, the type and icon in the list view has changed.
 That is because we set the item type to _article_ which is already mapped in the resource bundles of the Studio Hub plugin.
-For more details about the item name and icon mapping read the chapter "Studio Customization".
+For more details about the item name and icon mapping, read the chapter "Studio Customization".
 
 ### Checkpoint
 
-The custom preview is rendered. The metadata information is hard coded for every item selection.
+The custom preview is rendered. The metadata information is hardcoded for every item selection.
 
 [[images/item4.png|Custom Connector Item with Preview and Metadata]]
 
@@ -644,13 +646,13 @@ The _CMPicture_ document is generated from the connector item "test.png":
 
 ## Step 9 - Custom Content Creation
 
-In our custom connector item example we have used the item type _article_
+In our custom connector item example, we have used the item type _article_
 to show how custom type can be specified. When a specific content type should be created you
 have to ensure that there is a corresponding mapping for the item type inside the
-_Content Mapping_ settings document. Otherwise the default content will be generated
+_Content Mapping_ settings document. Otherwise the default content will be generated,
 which is type _CMDownload_.
 
-The creation of new content from our example article will result into the creation of
+The creation of new content from our example article will result in the creation of
 a new _CMArticle_ document, since there is already an existing entry for it in the _Content Mappings_ settings.
 
 However, when the new article is generated, only the title will be set by the default content creator.
@@ -693,7 +695,7 @@ the _component-studio-hub-example.xml_ for it:
 
 The Studio Hub content interceptors are working the same way as existing content interceptors.
 That means that maybe other interceptors are executed for the newly created content too.
-In that case, the priority attribute allows to customize the order of execution.
+In that case, the priority attribute allows you to customize the order of execution.
 
 ### Checkpoint
 
