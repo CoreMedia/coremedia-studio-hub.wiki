@@ -4,7 +4,7 @@ The example connector will be implemented as a separate extension.
 ## Prerequisites
 
 - make sure you have the latest CoreMedia Blueprint
-- make sure that you have the Studio Hub extension installed: in binary or source format (//TODO add link)
+- make sure that you have the Studio Hub extension installed: in binary or source format 
 
 
 # Step 1 - Extension Setup
