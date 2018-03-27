@@ -1,6 +1,8 @@
 In this tutorial, we will implement a connector for the Studio Hub.
 The example connector will be implemented as a separate extension.
 
+The full example of this tutorial can be downloaded [here](downloads/studio-hub-examplezip "Studio Hub Example").
+
 ## Prerequisites
 
 - make sure you have the latest CoreMedia Blueprint
@@ -11,7 +13,7 @@ The example connector will be implemented as a separate extension.
 
 First of all we have to create a new extension with a _studio_ and _studio_ lib module.
 The extension created in this tutorial is called _studio-hub-example_ and can
-be downloaded [[downloads/studio-hub-example-step-1.zip|here]].
+be downloaded [[downloads/studio-hub-example.zip|here]].
 
  * Download the empty example modules and put it into the _extensions_ folder of your CoreMedia Blueprint.
  * Unpack the zip archive.
