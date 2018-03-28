@@ -51,8 +51,3 @@ The given tables shows the list of existing Studio Hub connectors and their feat
 | Notifications | - | - | x | x | - |
 | Size Column | x | x | x | - | - |
 
-
-## Known Issues
-
- * Delete operation not working for streamable local file system items
- * Proper implementation of search suggestions missing
