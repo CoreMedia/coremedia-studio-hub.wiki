@@ -11,6 +11,16 @@ The full example of this tutorial can be downloaded [here](downloads/studio-hub-
 - make sure you have the latest CoreMedia Blueprint
 - make sure that you have the Studio Hub extension installed: in binary or source format
 
+The additional entry that will add the Studio Hub extension to the Blueprint should look like:
+
+```
+com.coremedia.blueprint.connectors:connectors:<LATEST>
+```
+
+Checkout the release page for the latest version of the Studio Hub:
+https://github.com/CoreMedia/coremedia-studio-hub/releases
+
+
 
 # Step 1 - Extension Setup
 
