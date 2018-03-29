@@ -14,7 +14,7 @@ The full example of this tutorial can be downloaded [here](downloads/studio-hub-
 The additional entry that will add the Studio Hub extension to the Blueprint should look like:
 
 ```
-com.coremedia.blueprint.connectors:connectors:<LATEST>
+com.coremedia.blueprint.connectors:connectors:<LATEST VERSION>
 ```
 
 Checkout the release page for the latest version of the Studio Hub:
