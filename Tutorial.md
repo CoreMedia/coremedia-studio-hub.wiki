@@ -463,9 +463,15 @@ Additional content has to be configured to set up the connector properly. First 
 details in the setting document _Connector Types_. You can find details about the linked configuration in the
 section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
 
+__We recommend to re-use the default configurations for _itemTypes_, _previewTemplates_ and _contentMapping_ which can be found here:
+https://github.com/CoreMedia/coremedia-studio-hub/tree/master/test-data__.
+Additional example configurations for existing connectors can be found there too.
+
+
 ```xml
 <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
   <StructListProperty Name="types">
+    <Struct>
 	  <StringProperty Name="name">Example Connectors</StringProperty>
 	  <StringProperty Name="connectorType">example</StringProperty>
 	  <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
