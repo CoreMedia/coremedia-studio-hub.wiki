@@ -473,19 +473,19 @@ The folder contains also additional example configurations for existing connecto
 <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
   <StructListProperty Name="types">
     <Struct>
-	  <StringProperty Name="name">Example Connectors</StringProperty>
-	  <StringProperty Name="connectorType">example</StringProperty>
-	  <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
-					xlink:href="coremedia:///cap/resources/Connector%20Item%20Types.xml"
-					cmexport:path="/Settings/Options/Settings/Connectors/Connector%20Item%20Types"/>
-	  <LinkProperty Name="previewTemplates" LinkType="coremedia:///cap/contenttype/CMSettings"
-					xlink:href="coremedia:///cap/resources/Preview%20Templates.xml"
-					cmexport:path="/Settings/Options/Settings/Connectors/Preview%20Templates"/>
-	  <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
-					xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
-					cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
-	</Struct>
-	...
+      <StringProperty Name="name">Example Connectors</StringProperty>
+      <StringProperty Name="connectorType">example</StringProperty>
+      <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
+                    xlink:href="coremedia:///cap/resources/Connector%20Item%20Types.xml"
+                    cmexport:path="/Settings/Options/Settings/Connectors/Connector%20Item%20Types"/>
+      <LinkProperty Name="previewTemplates" LinkType="coremedia:///cap/contenttype/CMSettings"
+                    xlink:href="coremedia:///cap/resources/Preview%20Templates.xml"
+                    cmexport:path="/Settings/Options/Settings/Connectors/Preview%20Templates"/>
+      <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
+                    xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
+                    cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
+    </Struct>
+    ...
 ```
 
 ### Checkpoint
@@ -506,15 +506,14 @@ and put it into a site specific folder or your home folder.
 ```xml
 <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
   <StructListProperty Name="connections">
-	 <Struct>
-	  <StringProperty Name="displayName">Example Connector</StringProperty>
-	  <StringProperty Name="connectionId">example1</StringProperty>
-	  <StringProperty Name="type">example</StringProperty>
-	  <StringProperty Name="contentScope">site</StringProperty>
-	  <BooleanProperty Name="enabled">true</BooleanProperty>
-	 </Struct>
-	 ...
-
+     <Struct>
+      <StringProperty Name="displayName">Example Connector</StringProperty>
+      <StringProperty Name="connectionId">example1</StringProperty>
+      <StringProperty Name="type">example</StringProperty>
+      <StringProperty Name="contentScope">site</StringProperty>
+      <BooleanProperty Name="enabled">true</BooleanProperty>
+     </Struct>
+     ...
 ```
 
 Save the new settings struct and reload the Studio.
