@@ -7,7 +7,7 @@ The CoreMedia Blueprint comes with the following predefined settings documents:
 
 The document declares the list of available connector types. It defines the basic configuration that
 all instances of these types are initialized with. New types can only be declared in this global settings file,
-located in _/Options/Settings/Options/Connector_.
+located in _/Settings/Options/Settings/Connector_.
 Site specific declarations are currently not supported.
 For new connector types, make sure that you configure the type also
 in the _ConnectorTypes.properties_ file of the Studio.
@@ -54,7 +54,7 @@ of the _ConnectorItem_ interface too (see _Connector Item Types_).
 The document contains the HTML template that is used to display the preview inside the preview panel.
 It is linked to the connector type definition inside the _Connector Types_ document.
 
-The following XML shows the default "Preview Templates" document that should be located under _/Options/Settings/Options/Connectors_.
+The following XML shows the default "Preview Templates" document that should be located under _/Settings/Options/Settings/Connectors_.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -102,7 +102,7 @@ The document defines the instances of the connector types.
 Each entry contains the actual connection credentials (if required) and
 additional configuration attributes.
 The _Connections_ content may be declared global in
-folder _/Options/Settings/Options/Connector_,
+folder _/Settings/Options/Settings/Connector_,
 site-specific in folder _Options/Settings/_ or in the users home directory.
 This way, it is possible that every user can integrate his or
 hers own Dropbox folder/app or S3 bucket.
