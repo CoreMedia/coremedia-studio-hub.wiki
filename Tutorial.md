@@ -464,19 +464,23 @@ details in the setting document _Connector Types_. You can find details about th
 section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
 
 ```xml
-<Struct>
-  <StringProperty Name="name">Example Connectors</StringProperty>
-  <StringProperty Name="connectorType">example</StringProperty>
-  <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
-                xlink:href="coremedia:///cap/resources/Connector%20Item%20Types.xml"
-                cmexport:path="/Settings/Options/Settings/Connectors/Connector%20Item%20Types"/>
-  <LinkProperty Name="previewTemplates" LinkType="coremedia:///cap/contenttype/CMSettings"
-                xlink:href="coremedia:///cap/resources/Preview%20Templates.xml"
-                cmexport:path="/Settings/Options/Settings/Connectors/Preview%20Templates"/>
-  <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
-                xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
-                cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
-</Struct>
+<settings>
+    <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <StructListProperty Name="connections">
+		<Struct>
+		  <StringProperty Name="name">Example Connectors</StringProperty>
+		  <StringProperty Name="connectorType">example</StringProperty>
+		  <LinkProperty Name="itemTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
+						xlink:href="coremedia:///cap/resources/Connector%20Item%20Types.xml"
+						cmexport:path="/Settings/Options/Settings/Connectors/Connector%20Item%20Types"/>
+		  <LinkProperty Name="previewTemplates" LinkType="coremedia:///cap/contenttype/CMSettings"
+						xlink:href="coremedia:///cap/resources/Preview%20Templates.xml"
+						cmexport:path="/Settings/Options/Settings/Connectors/Preview%20Templates"/>
+		  <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
+						xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
+						cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
+		</Struct>
+		...
 ```
 
 ### Checkpoint
