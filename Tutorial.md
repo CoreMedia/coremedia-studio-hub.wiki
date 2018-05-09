@@ -63,7 +63,6 @@ The _init_ method is invoked when a new connection is created. It is usually use
 to create a connection to an external system.
 If the method returns _false_ or throws an exception, the connection is not active
 and won't be shown in the Studio library tree.
-The _ConnectorContext_ object that is passed here must be stored as object variable to the service.
 
 
 ```java
@@ -92,7 +91,7 @@ So let's start implementing the _getRootCategory_ method:
 ```java
 @Nonnull
 @Override
-public ConnectorCategory getRootCategory() throws ConnectorException {
+public ConnectorCategory getRootCategory(@Nonnull ConnectorContext context) throws ConnectorException {
     if(rootCategory == null) {
       String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = Collections.emptyList();
@@ -213,7 +212,7 @@ we simply create two subcategories for the root category manually and store them
 ```java
 @Nonnull
 @Override
-public ConnectorCategory getRootCategory() throws ConnectorException {
+public ConnectorCategory getRootCategory(@Nonnull ConnectorContext context) throws ConnectorException {
     if(rootCategory == null) {
       String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = new ArrayList<>();
@@ -240,7 +239,7 @@ Once again: for a concrete service implementation we would use a client API here
 ```java
 @Nullable
 @Override
-public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorException {
+public ConnectorCategory getCategory(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     if(id.isRootId()) {
       return rootCategory;
     }
@@ -267,7 +266,7 @@ implementation:
 ```java
   @Nonnull
   @Override
-  public ConnectorCategory getRootCategory() throws ConnectorException {
+  public ConnectorCategory getRootCategory(@Nonnull ConnectorContext context) throws ConnectorException {
     if(rootCategory == null) {
       String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = new ArrayList<>();
@@ -299,7 +298,7 @@ The service method _getItem_ can then be implemented with a simple connector ID 
 ```java
   @Nullable
   @Override
-  public ConnectorItem getItem(@Nonnull ConnectorId id) throws ConnectorException {
+  public ConnectorItem getItem(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     if(id.equals(exampleItem1.getConnectorId())) {
       return exampleItem1;
     }
@@ -689,12 +688,12 @@ public class ExampleItemWriteInterceptor extends ConnectorItemWriteInterceptor {
   @Override
   public void intercept(ContentWriteRequest request) {
     Map<String, Object> properties = request.getProperties();
-    if (properties.containsKey(CONNECTOR_ITEM)) {
-      ConnectorItem item = (ConnectorItem) properties.get(CONNECTOR_ITEM);
+    if (properties.containsKey(CONNECTOR_ENTITY)) {
+      ConnectorEntity entity = (ConnectorEntity) properties.get(CONNECTOR_ENTITY);
 
-      //the intercepts is only applicable when the content was created for an Example Connector item
-      if (item instanceof ExampleConnectorItem) {
-        ExampleConnectorItem exampleItem = (ExampleConnectorItem) item;
+      //the intercepts is only applicable when the content was created for an Example Connector entity
+      if (entity instanceof ExampleConnectorItem) {
+        ExampleConnectorItem exampleItem = (ExampleConnectorItem) entity;
         properties.put("segment", exampleItem.getName().toLowerCase().replaceAll(" ", "-"));
       }
     }

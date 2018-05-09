@@ -18,6 +18,11 @@ The Studio Hub is implemented as a Blueprint extension.
 | (connector) category | A node, folder or collection of other categories and items inside the Studio library tree, implemented trough the interface 'ConnectorCategory'. |
 | (connector) service | The service implementation of the connector that implements the retrieval of categories and items. |
 
+## Versioning
+
+The release versions of the Studio Hub is matching the version of CoreMedia workspace releases.
+E.g. when the CoreMedia workspace has the version __1804.1__, the matching Studio Hub release will have
+version __1804.1-X__ where 'X' indicates the release version of the Studio Hub.
 
 ## Features
 
@@ -32,6 +37,7 @@ The Studio Hub is implemented as a Blueprint extension.
  * Support of content write interceptors (Word to article generation)
  * Automatic invalidation after server side changes
  * Change notifications
+ * Custom columns
 
 
 ## Supported Systems
@@ -39,15 +45,14 @@ The Studio Hub is implemented as a Blueprint extension.
 The given tables shows the list of existing Studio Hub connectors and their feature set.
 
 
-| Feature | File System | S3 | Dropbox |  RSS | YouTube |
-| ------- |:-----------:|:--- |:-----:|:-------:|:------------------:|
-| Content Creation | x  | x | x | x | x | x |
-| Preview Support | x  | x | x | x | x | x |
-| Metadata Extraction | x  | x | x | x | x | x |
-| Drag'n'Drop | x  | x | x | x | x | x |
-| File Upload | x  | x | x | x | - | - |
-| File Download | x | x | x | - | - |
-| Invalidation Check | - | - | x | x | - |
-| Notifications | - | - | x | x | - |
-| Size Column | x | x | x | - | - |
+| Feature | File System | S3 | Dropbox |  RSS | YouTube | CoreMedia |
+| ------- |:-----------:|:--- |:-----:|:-----:|:-------:|:---------:|
+| Content Creation | x  | x | x | x | x | x | x |
+| Preview Support | x  | x | x | x | x | x | x |
+| Metadata Extraction | x  | x | x | x | x | x | x |
+| Drag'n'Drop | x  | x | x | x | x | x | x |
+| File Upload | x  | x | x | x | - | - | - |
+| File Download | x | x | x | - | - | x |
+| Invalidation Check | - | - | x | x | - | - |
+| Notifications | - | - | x | x | - | - |
 

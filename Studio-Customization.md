@@ -34,14 +34,6 @@ item_type_<CONNECTOR_ITEM_TYPE>_icon = Resource(key='<KEY_FOR_ICON>', bundle='co
 ```
 For icon values, we recommend to use the existing _CoreIcons_ resource.
 
-#### Item Status
-If a _ConnectionItem_ implementation returns a non-null value for the _status_ field, the optional status column
-can be used to visualize the status with an icon. The status column is only visible
-when the field is set for all connector items. The status string will be replaced with an icon using the following pattern:
-```
-item_status_<ITEM_STATUS>_icon = Resource(key='<KEY_FOR_ICON>', bundle='com.coremedia.icons.CoreIcons')
-```
-
 #### Meta Data Labels
 The keys of metadata are automatically formatted as camel-case with separated white spaces.
 If a custom label should be applied for a metadata key, a value can be configured with the following format:
@@ -49,3 +41,57 @@ If a custom label should be applied for a metadata key, a value can be configure
 metadata_<KEY> = <VALUE>
 ```
 
+### Custom Columns
+
+The Studio Hub allows to add custom columns to the Studio library and to configure the default ones.
+
+#### Configuring Default Columns
+
+For each connector type that is added to the Studio via the _AddConnectorPlugin_, the default columns are configurable.
+For example, for the RSS connector, we don't want to display the _Size_ column. We do that by using
+the optional plugin attribute _defaultColumns_ to tell the Studio Hub which columns to display:
+
+```xml
+<connector:AddConnectorPlugin connectorType="rss" defaultColumns="type,name,lastModified" />
+```
+
+#### Adding Custom Columns
+
+If a new column should be added for a connector, the corresponding _ConnectorCategory_ implementation of the connector
+have to implement the method _getColumns()_ which returns the list of columns that should be display for this connector.
+For example, the RSS connector declares an additional column _Author_:
+
+```java
+  public List<ConnectorColumn> getColumns() {
+    return Arrays.asList(new DefaultConnectorColumn("author_header", "author", 120, 2));
+  }
+```
+
+The method used the default implementation _DefaultConnectorColumn_. The first parameter is the resource bundle
+key that should be used from the Studio resource bundle _ConnectorsStudioPlugin.properties_.
+The second parameter is the name of the data index that should be used when the data is displayed.
+It must match with the data index given for a specific column value.
+The width and index of the column is applied here too.
+If the index is set to -1, the column will be added after after the _Name_ column.
+
+The column is set up now. To apply data for it, each _ConnectorItem_ must implement the method _getColumnValues()_.
+The given example is taken from the class _RssConnectorItem.java_:
+
+```java
+  public List<ConnectorColumnValue> getColumnValues() {
+    return Arrays.asList(new DefaultConnectorColumnValue(rssEntry.getAuthor(), "author"));
+  }
+```
+
+The example uses the default implementation for a column value _DefaultConnectorColumnValue.java_.
+As a result, the author name of the RSS article will be shown in the "Author" column.
+The default implementation allows to configure an icon for the column too:
+
+```java
+  public List<ConnectorColumnValue> getColumnValues() {
+    return Arrays.asList(new DefaultConnectorColumnValue("publish, "author", "My Icon Text", "My Icon Tooltip"));
+  }
+```
+
+If this constructor is used, the column value ("publish") will be looked up in the Studio resource bundle _CoreIcons.properties_
+and the icon will be shown with it's tooltip and the given optional icon text.

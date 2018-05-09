@@ -64,7 +64,7 @@ The following code inside the corresponding _ContentWriteInterceptor_ would look
 
 ```java
 //given: we have generated the connector id of the picture, so we look up existing item and content first
-MyConnectorItem externalPictureItem = (MyConnectorItem) myConnectorService.getItem(pictureConnectorId);
+MyConnectorItem externalPictureItem = (MyConnectorItem) myConnectorService.getItem(context, pictureConnectorId);
 
 Content pictureContent = connectorContentService.findContent(pictureConnectorId, site);
 if (pictureContent != null) {

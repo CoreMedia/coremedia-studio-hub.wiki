@@ -29,47 +29,47 @@ public class ExampleConnectorService implements ConnectorService {
   }
 
   @Override
-  public void shutdown() throws ConnectorException {
+  public void shutdown(@Nonnull ConnectorContext context) throws ConnectorException {
 
   }
 
   @Nullable
   @Override
-  public ConnectorItem getItem(@Nonnull ConnectorId id) throws ConnectorException {
+  public ConnectorItem getItem(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     return null;
   }
 
   @Nullable
   @Override
-  public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorException {
+  public ConnectorCategory getCategory(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     return null;
   }
 
   @Nonnull
   @Override
-  public ConnectorCategory getRootCategory() throws ConnectorException {
+  public ConnectorCategory getRootCategory(@Nonnull ConnectorContext context) throws ConnectorException {
     return null;
   }
 
   @Override
-  public InvalidationResult invalidate() {
+  public InvalidationResult invalidate(@Nonnull ConnectorContext context) {
     return null;
   }
 
   @Nonnull
   @Override
-  public ConnectorSearchResult<ConnectorEntity> search(ConnectorCategory category, String query, String searchType, Map<String, String> params) {
+  public ConnectorSearchResult<ConnectorEntity> search(@Nonnull ConnectorContext context, ConnectorCategory category, String query, String searchType, Map<String, String> params) {
     return null;
   }
 
   @Override
-  public Boolean refresh(@Nonnull ConnectorCategory category) {
+  public Boolean refresh(@Nonnull ConnectorContext context, @Nonnull ConnectorCategory category) {
     return null;
   }
 
   @Nullable
   @Override
-  public ConnectorItem upload(ConnectorCategory category, String itemName, InputStream inputStream) {
+  public ConnectorItem upload(@Nonnull ConnectorContext context, ConnectorCategory category, String itemName, InputStream inputStream) {
     return null;
   }
 }

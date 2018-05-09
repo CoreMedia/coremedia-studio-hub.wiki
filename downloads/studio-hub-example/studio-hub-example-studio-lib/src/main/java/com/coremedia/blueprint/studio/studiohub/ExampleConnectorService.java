@@ -43,7 +43,7 @@ public class ExampleConnectorService implements ConnectorService {
 
   @Nullable
   @Override
-  public ConnectorItem getItem(@Nonnull ConnectorId id) throws ConnectorException {
+  public ConnectorItem getItem(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     if(id.equals(exampleItem1.getConnectorId())) {
       return exampleItem1;
     }
@@ -56,7 +56,7 @@ public class ExampleConnectorService implements ConnectorService {
 
   @Nullable
   @Override
-  public ConnectorCategory getCategory(@Nonnull ConnectorId id) throws ConnectorException {
+  public ConnectorCategory getCategory(@Nonnull ConnectorContext context, @Nonnull ConnectorId id) throws ConnectorException {
     if(id.isRootId()) {
       return rootCategory;
     }
@@ -73,7 +73,7 @@ public class ExampleConnectorService implements ConnectorService {
 
   @Nonnull
   @Override
-  public ConnectorCategory getRootCategory() throws ConnectorException {
+  public ConnectorCategory getRootCategory(@Nonnull ConnectorContext context) throws ConnectorException {
     if(rootCategory == null) {
       String name = this.context.getProperty("displayName");
       List<ConnectorCategory> childCategories = new ArrayList<>();
@@ -100,24 +100,24 @@ public class ExampleConnectorService implements ConnectorService {
   }
 
   @Override
-  public InvalidationResult invalidate() {
+  public InvalidationResult invalidate(@Nonnull ConnectorContext context) {
     return null;
   }
 
   @Nonnull
   @Override
-  public ConnectorSearchResult<ConnectorEntity> search(ConnectorCategory category, String query, String searchType, Map<String, String> params) {
+  public ConnectorSearchResult<ConnectorEntity> search(@Nonnull ConnectorContext context, ConnectorCategory category, String query, String searchType, Map<String, String> params) {
     return null;
   }
 
   @Override
-  public Boolean refresh(@Nonnull ConnectorCategory category) {
+  public Boolean refresh(@Nonnull ConnectorContext context, @Nonnull ConnectorCategory category) {
     return null;
   }
 
   @Nullable
   @Override
-  public ConnectorItem upload(ConnectorCategory category, String itemName, InputStream inputStream) {
+  public ConnectorItem upload(@Nonnull ConnectorContext context, ConnectorCategory category, String itemName, InputStream inputStream) {
     return null;
   }
 }

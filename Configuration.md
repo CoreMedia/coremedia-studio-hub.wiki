@@ -115,6 +115,7 @@ Every connection can/must configure the following common properties:
 | connectionId   | true | the global unique id of the connection |
 | type | true | the type of the connection as defined in _Connector Types_ |
 | contentScope | false | the scope to use when duplicate content is checked during content creation |
+| dateFormat | false | 'long' or 'short', defaults to 'long' which includes the time |
 | previewThresholdMB | false | the max. amount of MB that is allowed to load for rendering it's preview |
 | enabled | false | set to false to disable and hide this connection |
 
@@ -208,6 +209,42 @@ the integrated Dropbox preview.
 | accessToken | the accessToken value used for authentication |
 | appName | the (optional) app name if an app is accessed and not the full Dropbox |
 
+
+### CoreMedia Configuration
+
+The CoreMedia connector can be used to copy documents between different CoreMedia repository.
+It also supports a connection to an MLS to see what content is actually published.
+The way content is copied my be customized by additional _ContentWriteInterceptor_ implementations.
+
+#### Sample Connection Struct
+
+```xml
+<Struct>
+  <StringProperty Name="displayName">CoreMedia Dev</StringProperty>
+  <StringProperty Name="connectionId">coremedia1</StringProperty>
+  <StringProperty Name="type">coremedia</StringProperty>
+  <StringProperty Name="username"></StringProperty>
+  <StringProperty Name="password"></StringProperty>
+  <StringProperty Name="mediaType">CMMedia</StringProperty>
+  <StringProperty Name="ignoredTypes">CMFolderProperties,Dictionary,Preferences,Query,CMSymbol,CMTheme,CMTemplateSet,CMSite,EditorPreferences</StringProperty>
+  <StringProperty Name="path">/Sites</StringProperty>
+  <StringProperty Name="ior">http://YOUR_SYSTEM:40180/coremedia/ior</StringProperty>
+  <StringProperty Name="contentScope">site</StringProperty>
+  <BooleanProperty Name="enabled">true</BooleanProperty>
+</Struct>
+```
+
+
+#### Connection Specific Properties
+
+| Property  | Description |
+| ------------- | ------------- |
+| username | the CAP user to be used to connector to the CoreMedia repository |
+| password | the CAP user's password |
+| ignoredTypes | document types that should not be shown in the list or search view |
+| mediaType | the base document type used for previews, assuming the data is stored in the 'data' blob property |
+| path | the (optional) path of the root node used when the CoreMedia content tree is shown |
+| ior | the CoreMedia repository IOR url |
 
 
 
