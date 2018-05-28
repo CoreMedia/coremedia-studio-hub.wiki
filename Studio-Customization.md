@@ -47,12 +47,16 @@ The Studio Hub allows to add custom columns to the Studio library and to configu
 
 #### Configuring Default Columns
 
-For each connector type that is added to the Studio via the _AddConnectorPlugin_, the default columns are configurable.
-For example, for the RSS connector, we don't want to display the _Size_ column. We do that by using
-the optional plugin attribute _defaultColumns_ to tell the Studio Hub which columns to display:
+For each connector type that loaded, the default columns are configurable.
+For example, for the RSS connector, we don't want to display the _Size_ column. This can be achieved by setting the optional
+_StringProperty_ _defaultColumns_ inside the _Connector Type_ definition:
 
 ```xml
-<connector:AddConnectorPlugin connectorType="rss" defaultColumns="type,name,lastModified" />
+<Struct>
+  <StringProperty Name="name">RSS Feeds</StringProperty>
+  <StringProperty Name="connectorType">rss</StringProperty>
+  <StringProperty Name="defaultColumns">type,name,lastModified</StringProperty>
+  ...
 ```
 
 #### Adding Custom Columns

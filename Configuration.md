@@ -210,6 +210,35 @@ the integrated Dropbox preview.
 | appName | the (optional) app name if an app is accessed and not the full Dropbox |
 
 
+### Cloudinary Configuration
+
+The Cloudinary is used to access assets from the cloud service 'Cloudinary'.
+
+#### Sample Connection Struct
+
+```xml
+<Struct>
+  <StringProperty Name="displayName">Cloudinary</StringProperty>
+  <StringProperty Name="connectionId">cloudinary1</StringProperty>
+  <StringProperty Name="type">cloudinary</StringProperty>
+  <StringProperty Name="cloudName">YOUR CLOUD NAME</StringProperty>
+  <StringProperty Name="apiKey"></StringProperty>
+  <StringProperty Name="apiSecret"></StringProperty>
+  <StringProperty Name="contentScope">site</StringProperty>
+  <BooleanProperty Name="enabled">true</BooleanProperty>
+</Struct>
+```
+
+
+#### Connection Specific Properties
+
+| Property  | Description |
+| ------------- | ------------- |
+| cloudName | the name of your cloud |
+| apiKey | the API key value |
+| apiSecret| the API secret value |
+
+
 ### CoreMedia Configuration
 
 The CoreMedia connector can be used to copy documents between different CoreMedia repository.

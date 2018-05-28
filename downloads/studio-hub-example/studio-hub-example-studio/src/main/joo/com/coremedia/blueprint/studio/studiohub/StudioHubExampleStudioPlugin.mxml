@@ -18,7 +18,6 @@
   </editor:rules>
 
   <editor:configuration>
-    <connector:AddConnectorPlugin connectorType="example" />
   </editor:configuration>
 
 

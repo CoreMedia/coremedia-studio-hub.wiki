@@ -418,47 +418,9 @@ the Studio part in the next step. For that, rebuild the _studio-webapp_ with all
 - The Studio webapp is accessible under the URL http://localhost:41080/blueprint/studio/studio-app/target/app/
 
 
+## Step 3 - Connection Type Configuration
 
-
-
-## Step 3 - Implementing the Studio Part (Frontend)
-
-The previous checkpoint ensures that the Studio development roundtrip is working.
-To visualize the new tree, we have to adapt the Studio plugin a little bit.
-Let's start with the _StudioHubExampleStudioPlugin.mxml_.
-To add a new connector type we have to use the _AddConnectorPlugin_ inside the _configuration_ section:
-
-```xml
-  <editor:configuration>
-    <connector:AddConnectorPlugin connectorType="example" />
-  </editor:configuration
-```
-
-Note that the _connectorType_ must match the type specified in the _component-studio-hub-example.xml_ file.
-The prototype of a new connection was specified there as follows:
-
-```xml
-  <bean id="connector:example" class="com.coremedia.blueprint.connectors.api.ConnectorConnection" scope="prototype">
-    <property name="connectorService" ref="connectorExampleService"/>
-    <property name="connectorContentService" ref="connectorContentService" />
-  </bean>
-```
-
-The suffix _example_ defines the type of a connector. So after you rebuild and reload the Studio,
-the new connector tree type is known to the Studio library, but we still don't see it since
-we haven't configured it yet.
-
-
-### Checkpoint
-
-The changes to the _StudioHubExampleStudioPlugin.mxml_ have been applied.
-You can validate this by open the browser debugger and open the JavaScript source file _StudioHubExampleStudioPlugin.js_.
-
-
-## Step 4 - Connection Type Configuration
-
-Adding the connector type to the list of known types in the Studio is not enough to configure a new connector type.
-Additional content has to be configured to set up the connector properly. First of all, we have to specify the type
+Additional content has to be configured to set up the new connector properly. First of all, we have to specify the type
 details in the setting document _Connector Types_. You can find details about the linked configuration in the
 section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
 
@@ -494,7 +456,7 @@ The folder contains also additional example configurations for existing connecto
 
 
 
-## Step 5 - Connection Instance Configuration
+## Step 4 - Connection Instance Configuration
 
 The type of a connector is now known to the Studio in backend and frontend. Finally we have to create
 an instance of the new connector type in the _Connections_ settings document.
@@ -523,7 +485,7 @@ Save the new settings struct and reload the Studio.
 
 [[images/tree1.png|Example Connector]]
 
-## Step 6 - Connector Item Types
+## Step 5 - Connector Item Types
 
 As you can see in the screenshot above, the items have the type _Download_ which is the default content type when
 no specific connector item type is detected.
@@ -591,7 +553,7 @@ The item selection should look like this:
 [[images/item3.png|Image Connector Item with Preview and Metadata]]
 
 
-## Step 7: Custom Connector Item Types
+## Step 6: Custom Connector Item Types
 
 While the existing type support is useful for simple file assets, there are
 often items that have a custom type and require a custom preview.
@@ -647,7 +609,7 @@ The custom preview is rendered. The metadata information is hardcoded for every 
 
 
 
-## Step 8 - Content Creation
+## Step 7 - Content Creation
 
 The Studio Hub comes with a default content creator and a default content mapping.
 When we setup the connector type definition in the _Connector Types_ settings document, we also linked
@@ -665,7 +627,7 @@ The _CMPicture_ document is generated from the connector item "test.png":
 [[images/content1.png|Default Content Creation]]
 
 
-## Step 9 - Custom Content Creation
+## Step 8 - Custom Content Creation
 
 In our custom connector item example, we have used the item type _article_
 to show how custom type can be specified. When a specific content type should be created you
