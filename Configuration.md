@@ -49,6 +49,13 @@ Note that the item type of a connector must not be necessarily declared in
 the _Connector Item Types_ document, but can be returned from the implementation
 of the _ConnectorItem_ interface too (see _Connector Item Types_).
 
+## Content Upload Types
+
+The _Content Upload Types_ document describes which CoreMedia document types are allowed for uploading
+and what are the blob property names of them. By default, the content upload is enabled when a category is writeable
+or _isContentUploadEnabled_ returns true. In that case this settings document is used to apply the DnD logic for the Studio.
+By default, the _upload_ method of the connector category is used to upload content blobs to the specific target system.
+
 ## Preview Templates
 
 The document contains the HTML template that is used to display the preview inside the preview panel.
@@ -118,7 +125,9 @@ Every connection can/must configure the following common properties:
 | dateFormat | false | 'long' or 'short', defaults to 'long' which includes the time |
 | previewThresholdMB | false | the max. amount of MB that is allowed to load for rendering it's preview |
 | enabled | false | set to false to disable and hide this connection |
-
+| rootNodeVisible | false | set to false if the connector tree should appear on the top level without an aggregator node |
+| contentBlacklist | false | the blacklist of contents to be dropped if content drop is enabled for categories |
+| contentWhitelist | false | the whitelist of contents to be dropped if content drop is enabled for categories |
 
 The following sections explain the configuration of connections in detail.
 
@@ -275,6 +284,31 @@ The way content is copied my be customized by additional _ContentWriteIntercepto
 | path | the (optional) path of the root node used when the CoreMedia content tree is shown |
 | ior | the CoreMedia repository IOR url |
 
+
+### Navigation Configuration
+
+The Navigation connector shows the navigation tree for the preferred site and the child items of every selected node.
+
+#### Sample Connection Struct
+
+```xml
+<Struct>
+  <StringProperty Name="displayName">Navigation</StringProperty>
+  <StringProperty Name="connectionId">navigation1</StringProperty>
+  <StringProperty Name="type">navigation</StringProperty>
+  <BooleanProperty Name="enabled">true</BooleanProperty>
+  <BooleanProperty Name="rootNodeVisible">false</BooleanProperty>
+  <StringProperty Name="previewUrlPattern">http://preview.labsdev-tomcat-0-cms.coremedia.vm/blueprint/servlet/preview?id={0}</StringProperty>
+  <StringProperty Name="contentTypeBlacklist"></StringProperty>
+  <StringProperty Name="contentTypeWhitelist">CMTeasable</StringProperty>
+</Struct>
+```
+
+#### Connection Specific Properties
+
+| Property  | Description |
+| ------------- | ------------- |
+| previewUrlPattern | The URL pattern used to generate the preview for the selected navigation item |
 
 
 ### RSS Feed Configuration

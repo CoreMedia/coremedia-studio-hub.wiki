@@ -61,15 +61,4 @@ public class ExampleConnectorService implements ConnectorService {
   public ConnectorSearchResult<ConnectorEntity> search(@Nonnull ConnectorContext context, ConnectorCategory category, String query, String searchType, Map<String, String> params) {
     return null;
   }
-
-  @Override
-  public Boolean refresh(@Nonnull ConnectorContext context, @Nonnull ConnectorCategory category) {
-    return null;
-  }
-
-  @Nullable
-  @Override
-  public ConnectorItem upload(@Nonnull ConnectorContext context, ConnectorCategory category, String itemName, InputStream inputStream) {
-    return null;
-  }
 }

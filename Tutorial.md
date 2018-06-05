@@ -424,7 +424,7 @@ Additional content has to be configured to set up the new connector properly. Fi
 details in the setting document _Connector Types_. You can find details about the linked configuration in the
 section "Configuration". The example given here is the default used for file based connectors such as Dropbox or S3 buckets.
 
-__We recommend to re-use the default configurations for _itemTypes_, _previewTemplates_ and _contentMapping_ and store them in the
+__We recommend to re-use the default configurations for _itemTypes_, _previewTemplates_, _contentUploadTypes_, and _contentMapping_ and store them in the
 global folder _/Settings/Options/Settings_. The exported content files for these settings documents can be found [here](https://github.com/CoreMedia/coremedia-studio-hub/tree/master/test-data).__
 
 The folder contains also additional example configurations for existing connectors.
@@ -445,6 +445,9 @@ The folder contains also additional example configurations for existing connecto
       <LinkProperty Name="contentMapping" LinkType="coremedia:///cap/contenttype/CMSettings"
                     xlink:href="coremedia:///cap/resources/Content%20Mapping.xml"
                     cmexport:path="/Settings/Options/Settings/Connectors/Content%20Mapping"/>
+      <LinkProperty Name="contentUploadTypes" LinkType="coremedia:///cap/contenttype/CMSettings"
+                    xlink:href="coremedia:///cap/resources/Content%20Upload%20Types.xml"
+                    cmexport:path="/Settings/Options/Settings/Connectors/Content%20Upload%20Types"/>
     </Struct>
     ...
 ```
